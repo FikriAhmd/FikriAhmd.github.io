@@ -1,61 +1,207 @@
 <!DOCTYPE html>
-<<<<<<< HEAD
-
-<html class="scroll-smooth" lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Fikri Ahmad Ramdani — Software Engineer Portfolio</title>
+    <meta name="description"
+        content="Portfolio website of Fikri Ahmad Ramdani — Informatics student at UIN Sunan Gunung Djati Bandung & aspiring Software Engineer." />
+
+    <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap"
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
         rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#6366f1',
+                            light: '#818cf8',
+                            dark: '#4f46e5',
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            900: '#312e81',
+                        },
+                        violet: {
+                            DEFAULT: '#8b5cf6',
+                            light: '#a78bfa',
+                        },
+                        dark: {
+                            DEFAULT: '#0f0d1a',
+                            card: '#1e1b2e',
+                            surface: '#16132b',
+                            elevated: '#252240',
+                            border: '#2e2a47',
+                            text: '#e4e0f0',
+                            muted: '#9b95b0',
+                        },
+                        light: {
+                            DEFAULT: '#fafafa',
+                            card: '#ffffff',
+                            surface: '#f3f2f8',
+                            border: '#e5e3ee',
+                            text: '#1a1625',
+                            muted: '#6b6580',
+                        },
+                        success: '#22c55e',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'gradient': 'gradient 8s ease infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            from: { boxShadow: '0 0 20px rgba(99, 102, 241, 0.15)' },
+                            to: { boxShadow: '0 0 40px rgba(99, 102, 241, 0.3)' },
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
     <style>
-        @layer base {
-
-            html,
-            body {
-                margin: 0;
-                padding: 0;
-            }
-
-            body {
-                overscroll-behavior: none;
-            }
-
-            main>:first-child {
-                margin-top: 0 !important;
-            }
-
-            main>:last-child {
-                margin-bottom: 0 !important;
-            }
+        /* ===== Base Reset ===== */
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            overscroll-behavior: none;
         }
 
+        /* ===== Custom Scrollbar ===== */
         ::-webkit-scrollbar {
-            display: none;
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.4);
         }
 
-        /* Smooth fluid reveal animations */
+        /* ===== Glassmorphism Utility ===== */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass {
+            background: rgba(30, 27, 46, 0.6);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 227, 238, 0.6);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .dark .glass-card {
+            background: rgba(30, 27, 46, 0.5);
+            border: 1px solid rgba(46, 42, 71, 0.8);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(99, 102, 241, 0.15);
+        }
+        .dark .glass-card:hover {
+            box-shadow: 0 20px 40px -12px rgba(99, 102, 241, 0.25);
+            border-color: rgba(99, 102, 241, 0.25);
+        }
+
+        /* ===== Gradient Text ===== */
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== Animated Mesh BG ===== */
+        .hero-mesh {
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 60% at 50% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+            animation: gradient 8s ease infinite;
+            background-size: 200% 200%;
+        }
+        .dark .hero-mesh {
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 60% at 50% 80%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+            animation: gradient 8s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        /* ===== Gradient Border ===== */
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa, #6366f1);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            background-size: 300% 300%;
+            animation: gradient 4s ease infinite;
+        }
+
+        /* ===== Scroll Reveal ===== */
         .scroll-reveal {
             opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
-
         .scroll-reveal.revealed {
             opacity: 1;
             transform: translateY(0);
         }
-
         @media (prefers-reduced-motion: reduce) {
             .scroll-reveal {
                 opacity: 1 !important;
@@ -63,1552 +209,999 @@
                 transition: none !important;
             }
         }
+
+        /* ===== Shimmer Badge ===== */
+        .shimmer {
+            background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+            background-size: 200% 100%;
+            animation: shimmer 2.5s linear infinite;
+        }
+
+        /* ===== Timeline Line ===== */
+        .timeline-line {
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #6366f1, #8b5cf6, transparent);
+        }
+
+        /* ===== Section Divider Glow ===== */
+        .section-glow {
+            position: relative;
+        }
+        .section-glow::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #6366f1, transparent);
+        }
+
+        /* ===== Skill Card Glow on Hover ===== */
+        .skill-glow:hover {
+            box-shadow: 0 0 24px rgba(99, 102, 241, 0.12);
+        }
+        .dark .skill-glow:hover {
+            box-shadow: 0 0 24px rgba(99, 102, 241, 0.2);
+        }
     </style>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script id="tailwind-config">tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "secondary": "#4b41e1",
-                        "surface-bright": "#f7f9fb",
-                        "on-tertiary-container": "#069669",
-                        "error-container": "#ffdad6",
-                        "on-secondary-fixed": "#0f0069",
-                        "tertiary": "#000000",
-                        "primary-container": "#131b2e",
-                        "surface-tint": "#565e74",
-                        "surface-dim": "#d8dadc",
-                        "on-background": "#191c1e",
-                        "primary-fixed-dim": "#bec6e0",
-                        "secondary-fixed": "#e2dfff",
-                        "outline-variant": "#c6c6cd",
-                        "outline": "#76777d",
-                        "on-primary-fixed": "#131b2e",
-                        "surface-container-high": "#e6e8ea",
-                        "background": "#f7f9fb",
-                        "inverse-on-surface": "#eff1f3",
-                        "on-primary-fixed-variant": "#3f465c",
-                        "surface-container-highest": "#e0e3e5",
-                        "surface-variant": "#e0e3e5",
-                        "inverse-surface": "#2d3133",
-                        "secondary-container": "#645efb",
-                        "tertiary-fixed-dim": "#68dba9",
-                        "on-tertiary-fixed-variant": "#005137",
-                        "on-surface-variant": "#45464d",
-                        "on-tertiary": "#ffffff",
-                        "surface-container-lowest": "#ffffff",
-                        "error": "#ba1a1a",
-                        "secondary-fixed-dim": "#c3c0ff",
-                        "primary-fixed": "#dae2fd",
-                        "on-primary-container": "#7c839b",
-                        "inverse-primary": "#bec6e0",
-                        "on-secondary-fixed-variant": "#3323cc",
-                        "on-secondary": "#ffffff",
-                        "on-secondary-container": "#fffbff",
-                        "tertiary-fixed": "#85f8c4",
-                        "on-error-container": "#93000a",
-                        "on-surface": "#191c1e",
-                        "tertiary-container": "#002114",
-                        "on-tertiary-fixed": "#002114",
-                        "surface": "#f7f9fb",
-                        "surface-container-low": "#f2f4f6",
-                        "surface-container": "#eceef0",
-                        "on-error": "#ffffff",
-                        "primary": "#000000",
-                        "on-primary": "#ffffff"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "space-24": "6rem",
-                        "space-4": "1rem",
-                        "space-8": "2rem",
-                        "gutter-desktop": "2rem",
-                        "space-3": "0.75rem",
-                        "space-1": "0.25rem",
-                        "space-12": "3rem",
-                        "space-16": "4rem",
-                        "space-6": "1.5rem",
-                        "space-2": "0.5rem",
-                        "gutter-mobile": "1rem",
-                        "container-max": "72rem"
-                    },
-                    "fontFamily": {
-                        "body-sm": [
-                            "Plus Jakarta Sans"
-                        ],
-                        "body-lg": [
-                            "Plus Jakarta Sans"
-                        ],
-                        "label-badge": [
-                            "JetBrains Mono"
-                        ],
-                        "headline-lg": [
-                            "Plus Jakarta Sans"
-                        ],
-                        "headline-xl-mobile": [
-                            "Plus Jakarta Sans"
-                        ],
-                        "body-md": [
-                            "Plus Jakarta Sans"
-                        ],
-                        "headline-md": [
-                            "Plus Jakarta Sans"
-                        ],
-                        "label-code": [
-                            "JetBrains Mono"
-                        ],
-                        "headline-xl": [
-                            "Plus Jakarta Sans"
-                        ]
-                    },
-                    "fontSize": {
-                        "body-sm": [
-                            "0.8125rem",
-                            {
-                                "lineHeight": "1.5",
-                                "letterSpacing": "0em",
-                                "fontWeight": "400"
-                            }
-                        ],
-                        "body-lg": [
-                            "1.125rem",
-                            {
-                                "lineHeight": "1.7",
-                                "letterSpacing": "-0.005em",
-                                "fontWeight": "400"
-                            }
-                        ],
-                        "label-badge": [
-                            "0.6875rem",
-                            {
-                                "lineHeight": "1.2",
-                                "letterSpacing": "0.04em",
-                                "fontWeight": "600"
-                            }
-                        ],
-                        "headline-lg": [
-                            "2rem",
-                            {
-                                "lineHeight": "1.25",
-                                "letterSpacing": "-0.02em",
-                                "fontWeight": "600"
-                            }
-                        ],
-                        "headline-xl-mobile": [
-                            "2.25rem",
-                            {
-                                "lineHeight": "1.2",
-                                "letterSpacing": "-0.025em",
-                                "fontWeight": "700"
-                            }
-                        ],
-                        "body-md": [
-                            "0.9375rem",
-                            {
-                                "lineHeight": "1.6",
-                                "letterSpacing": "0em",
-                                "fontWeight": "400"
-                            }
-                        ],
-                        "headline-md": [
-                            "1.5rem",
-                            {
-                                "lineHeight": "1.3",
-                                "letterSpacing": "-0.015em",
-                                "fontWeight": "600"
-                            }
-                        ],
-                        "label-code": [
-                            "0.8125rem",
-                            {
-                                "lineHeight": "1.4",
-                                "letterSpacing": "-0.01em",
-                                "fontWeight": "500"
-                            }
-                        ],
-                        "headline-xl": [
-                            "3.25rem",
-                            {
-                                "lineHeight": "1.15",
-                                "letterSpacing": "-0.03em",
-                                "fontWeight": "700"
-                            }
-                        ]
-                    }
-                },
-            },
-        }</script>
 </head>
 
-<body
-    class="bg-background font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
-    <header
-        class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-all duration-200">
-        <div
-            class="h-16 max-w-[72rem] mx-auto px-gutter-mobile lg:px-gutter-desktop flex items-center justify-between gap-space-4">
-            <div class="flex items-center gap-space-3"><a class="flex items-center gap-space-2 group" data-path="home"
-                    href="#">
-                    <div
-                        class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label-code text-sm font-bold transition-transform group-hover:scale-105 shadow-sm">
-                        &lt;/&gt;</div><span
-                        class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Fikri<span
-                            class="text-secondary">.dev</span></span>
+<body class="bg-light dark:bg-dark font-sans text-light-text dark:text-dark-text antialiased selection:bg-primary/20 selection:text-primary transition-colors duration-300">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-16 flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-violet flex items-center justify-center text-white font-mono text-sm font-bold shadow-lg shadow-primary/20 group-hover:shadow-primary/40 transition-shadow">
+                        &lt;/&gt;
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">
+                        Fikri<span class="gradient-text">.dev</span>
+                    </span>
                 </a>
-                <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low"><span
-                        class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span><span
-                        class="font-label-badge text-label-badge text-on-tertiary-container tracking-wider uppercase font-semibold">Available
-                        for full-time roles</span></div>
-            </div>
-            <nav class="hidden md:flex items-center gap-space-1 p-1 bg-surface-container-lowest/60 rounded-xl shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]"
-                data-active-classes="text-primary font-semibold bg-surface-container-low rounded-lg"><a
-                    aria-current="page"
-                    class="px-3 py-1.5 transition-all text-primary font-semibold bg-surface-container-low rounded-lg"
-                    data-path="home" href="#">Home</a><a
-                    class="px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="about" href="#about">About</a><a
-                    class="px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="skills" href="#skills">Skills</a><a
-                    class="px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="projects" href="#projects">Projects</a><a
-                    class="px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="experience" href="#experience">Experience</a><a
-                    class="px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="contact" href="#contact">Contact</a></nav>
-            <div class="flex items-center gap-space-3">
-                <div class="hidden lg:flex items-center gap-space-2 text-on-surface-variant"><a
-                        class="p-1.5 rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors flex items-center justify-center"
-                        href="https://github.com" rel="noopener noreferrer" target="_blank" title="GitHub"><span
-                            class="material-symbols-outlined text-[1.25rem]">code</span></a><a
-                        class="p-1.5 rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors flex items-center justify-center"
-                        href="https://linkedin.com" rel="noopener noreferrer" target="_blank" title="LinkedIn"><span
-                            class="material-symbols-outlined text-[1.25rem]">work</span></a></div>
-                <div class="hidden sm:block pl-2"><img alt="Fikri Ahmad Ramdani"
-                        class="w-8 h-8 rounded-full object-cover shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] ring-2 ring-surface-container"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjwYNl5otVu_Ox-RLXEjhdYD8teNhywY0SWKLejWR76KpIMjc44EgZTy-hObmsmU0KNReAapo2UARtg39ygEvavCIRnPgWUlol1EHPYnp2xfIoquohMWgA9N3LpGdVLLK-7M4kpfQWirzmixbZ2MuFrjAr38xd7A6ZtSwPfUX1EnBwDaMHhsUaOCaV9pfdpfkaWGykJnHs0_E6XxT4glalgTVdpq_h3E7GkQMX5JV--UZkcSp8qD0yyA" />
-                </div><button aria-label="Toggle Menu"
-                    class="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors flex items-center justify-center"
-                    id="mobile-menu-toggle" type="button"><span
-                        class="material-symbols-outlined text-[1.5rem]">menu</span></button>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+                    <a href="#" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-primary dark:text-primary-light bg-primary/5 dark:bg-primary/10" data-section="home">Home</a>
+                    <a href="#about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="about">About</a>
+                    <a href="#skills" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="skills">Skills</a>
+                    <a href="#projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="projects">Projects</a>
+                    <a href="#experience" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="experience">Experience</a>
+                    <a href="#contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="contact">Contact</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2">
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+                        class="p-2.5 rounded-xl text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated transition-all duration-200">
+                        <span class="material-symbols-outlined text-[1.3rem] block dark:hidden">dark_mode</span>
+                        <span class="material-symbols-outlined text-[1.3rem] hidden dark:block">light_mode</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-toggle" type="button" aria-label="Toggle menu"
+                        class="md:hidden p-2.5 rounded-xl text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated transition-all duration-200">
+                        <span class="material-symbols-outlined text-[1.4rem]" id="menu-icon">menu</span>
+                    </button>
+                </div>
             </div>
         </div>
-        <div class="hidden md:hidden bg-surface-container-lowest shadow-[0_8px_24px_-4px_rgba(15,23,42,0.06)] px-gutter-mobile py-space-4 transition-all duration-300"
-            id="mobile-drawer">
-            <div class="flex items-center gap-2 px-3 py-2 mb-3 rounded-lg bg-surface-container-low"><span
-                    class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span><span
-                    class="font-label-badge text-label-badge text-on-tertiary-container uppercase">Available for
-                    full-time roles</span></div>
-            <nav class="flex flex-col gap-1"
-                data-active-classes="text-primary font-semibold bg-surface-container rounded-lg"><a aria-current="page"
-                    class="px-3 py-2 transition-all text-primary font-semibold bg-surface-container rounded-lg"
-                    data-path="home" href="#">Home</a><a
-                    class="px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="about" href="#about">About</a><a
-                    class="px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="skills" href="#skills">Skills</a><a
-                    class="px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="projects" href="#projects">Projects</a><a
-                    class="px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="experience" href="#experience">Experience</a><a
-                    class="px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
-                    data-path="contact" href="#contact">Contact</a></nav>
-            <div class="flex items-center justify-between pt-4 mt-4 bg-surface-container-low/50 px-3 py-2 rounded-xl">
-                <div class="flex items-center gap-space-2"><a
-                        class="px-2.5 py-1 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-code text-label-code transition-colors flex items-center gap-1.5"
-                        href="https://github.com" rel="noopener noreferrer" target="_blank"><span
-                            class="material-symbols-outlined text-[1rem]">code</span>GitHub</a><a
-                        class="px-2.5 py-1 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-code text-label-code transition-colors flex items-center gap-1.5"
-                        href="https://linkedin.com" rel="noopener noreferrer" target="_blank"><span
-                            class="material-symbols-outlined text-[1rem]">work</span>LinkedIn</a></div><img
-                    alt="Fikri Ahmad Ramdani" class="w-7 h-7 rounded-full object-cover ring-1 ring-surface-container"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjwYNl5otVu_Ox-RLXEjhdYD8teNhywY0SWKLejWR76KpIMjc44EgZTy-hObmsmU0KNReAapo2UARtg39ygEvavCIRnPgWUlol1EHPYnp2xfIoquohMWgA9N3LpGdVLLK-7M4kpfQWirzmixbZ2MuFrjAr38xd7A6ZtSwPfUX1EnBwDaMHhsUaOCaV9pfdpfkaWGykJnHs0_E6XxT4glalgTVdpq_h3E7GkQMX5JV--UZkcSp8qD0yyA" />
-            </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden md:hidden glass border-t border-light-border dark:border-dark-border">
+            <nav class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1">
+                <a href="#" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium transition-all text-primary dark:text-primary-light bg-primary/5 dark:bg-primary/10" data-section="home">Home</a>
+                <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium transition-all text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="about">About</a>
+                <a href="#skills" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium transition-all text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="skills">Skills</a>
+                <a href="#projects" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium transition-all text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="projects">Projects</a>
+                <a href="#experience" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium transition-all text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="experience">Experience</a>
+                <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium transition-all text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface dark:hover:bg-dark-elevated" data-section="contact">Contact</a>
+            </nav>
         </div>
     </header>
-    <main class="w-full pt-16 bg-background min-h-screen">
-        <div class="flex flex-col w-full">
-            <!-- ==================== HERO SECTION (#home) ==================== -->
-            <section
-                class="w-full max-w-[72rem] mx-auto px-gutter-mobile lg:px-gutter-desktop py-space-12 lg:py-space-20"
-                id="home">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-8 lg:gap-space-12 items-center">
-                    <!-- Left Narrative Column -->
-                    <div class="lg:col-span-7 flex flex-col items-start gap-space-4 scroll-reveal">
-                        <!-- Live Status Badge -->
-                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low">
+
+    <main class="w-full pt-16 min-h-screen">
+
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="relative w-full min-h-[calc(100vh-4rem)] flex items-center hero-mesh overflow-hidden">
+            <!-- Floating Decorative Elements -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+                <div class="absolute top-20 left-[10%] w-72 h-72 rounded-full bg-primary/5 dark:bg-primary/10 blur-3xl animate-float"></div>
+                <div class="absolute bottom-20 right-[10%] w-96 h-96 rounded-full bg-violet/5 dark:bg-violet/10 blur-3xl animate-float-slow"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary/[0.03] dark:bg-primary/[0.06] blur-3xl"></div>
+            </div>
+
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <!-- Left Content -->
+                    <div class="lg:col-span-7 flex flex-col items-start gap-6 scroll-reveal">
+                        <!-- Status Badge -->
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card cursor-default">
                             <span class="relative flex h-2.5 w-2.5">
-                                <span
-                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-on-tertiary-container opacity-75"></span>
-                                <span
-                                    class="relative inline-flex rounded-full h-2.5 w-2.5 bg-on-tertiary-container"></span>
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-success"></span>
                             </span>
-                            <span
-                                class="font-label-badge text-label-badge text-on-tertiary-container uppercase tracking-wider">
-                                Open to Full-Time Software Engineering Roles (2025)
+                            <span class="font-mono text-xs font-semibold tracking-wider uppercase text-success">
+                                Open to Opportunities
                             </span>
                         </div>
-                        <!-- Headline & Designation -->
-                        <div class="space-y-space-2">
-                            <h1 class="font-headline-xl text-headline-xl font-bold tracking-tight text-on-surface">
-                                Hi, I'm Fikri Ahmad Ramdani.
+
+                        <!-- Headline -->
+                        <div class="space-y-3">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                                Hi, I'm
+                                <span class="gradient-text">Fikri Ahmad</span>
+                                <span class="gradient-text">Ramdani.</span>
                             </h1>
-                            <p class="font-headline-md text-headline-md text-secondary font-semibold">
-                                Software Engineer &amp; Full-Stack Developer
+                            <p class="text-xl sm:text-2xl font-semibold text-light-muted dark:text-dark-muted">
+                                Informatics Student & Aspiring Software Engineer
                             </p>
                         </div>
-                        <!-- Bio Paragraph -->
-                        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-                            I'm Fikri Ahmad Ramdani, an Informatics student at UIN Sunan Gunung Djati Bandung and a
-                            passionate Software Engineer who loves turning ideas into impactful digital products through
-                            clean code and scalable software solutions.
+
+                        <!-- Bio -->
+                        <p class="text-base sm:text-lg text-light-muted dark:text-dark-muted leading-relaxed max-w-xl">
+                            Mahasiswa Informatika di
+                            <span class="font-semibold text-light-text dark:text-dark-text">UIN Sunan Gunung Djati Bandung</span>,
+                            passionate dalam membangun solusi digital melalui clean code — dari web apps hingga mobile development.
                         </p>
-                        <!-- Highlights Row -->
-                        <div class="flex flex-wrap items-center gap-space-2 pt-space-2">
-                            <span
-                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">
-                                <span class="material-symbols-outlined text-[1rem] text-secondary">history</span>
-                                3+ Years Shipping Code
+
+                        <!-- Quick Info Pills -->
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-xs font-medium text-light-muted dark:text-dark-muted">
+                                <span class="material-symbols-outlined text-sm text-primary">location_on</span>
+                                Bandung, Indonesia
                             </span>
-                            <span
-                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">
-                                <span class="material-symbols-outlined text-[1rem] text-secondary">terminal</span>
-                                TS / Go / Python
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-xs font-medium text-light-muted dark:text-dark-muted">
+                                <span class="material-symbols-outlined text-sm text-primary">school</span>
+                                Semester 5-6
                             </span>
-                            <span
-                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">
-                                <span class="material-symbols-outlined text-[1rem] text-secondary">fork_right</span>
-                                4 Open Source Tools
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-xs font-medium text-light-muted dark:text-dark-muted">
+                                <span class="material-symbols-outlined text-sm text-primary">terminal</span>
+                                Full-Stack Dev
                             </span>
                         </div>
-                        <!-- CTAs -->
-                        <div class="flex flex-wrap items-center gap-space-3 pt-space-4">
-                            <a class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary font-body-md text-body-md font-semibold hover:bg-primary-container shadow-sm hover:-translate-y-0.5 transition-all"
-                                href="#projects">
-                                <span>View My Projects</span>
-                                <span class="material-symbols-outlined text-[1.125rem]">arrow_forward</span>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#projects"
+                                class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-primary to-violet text-white font-semibold text-sm shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-300">
+                                <span>View Projects</span>
+                                <span class="material-symbols-outlined text-lg">arrow_forward</span>
                             </a>
-                            <a class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md font-medium hover:bg-surface-container shadow-sm transition-all"
-                                href="#contact">
-                                <span
-                                    class="material-symbols-outlined text-[1.125rem] text-on-surface-variant">mail</span>
+                            <a href="#contact"
+                                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl glass-card font-semibold text-sm hover:-translate-y-0.5 transition-all duration-300">
+                                <span class="material-symbols-outlined text-lg text-primary">mail</span>
                                 <span>Contact Me</span>
                             </a>
-                            <a class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl font-label-code text-label-code text-on-surface-variant hover:text-secondary transition-colors ml-1"
-                                href="#contact">
-                                <span class="material-symbols-outlined text-[1.125rem]">attachment</span>
-                                <span>Download CV</span>
-                            </a>
                         </div>
                     </div>
-                    <!-- Right Portrait Card (Authentic, Modern, Dynamic Developer Portrait) -->
-                    <div class="lg:col-span-5 w-full flex justify-center lg:justify-end scroll-reveal">
-                        <div class="relative w-full max-w-[420px]">
-                            <!-- Decorative backdrop blur accent -->
-                            <div
-                                class="absolute -inset-2 bg-gradient-to-tr from-secondary/15 via-primary-fixed/25 to-tertiary-fixed/20 rounded-[2.5rem] blur-xl -z-10 opacity-70">
-                            </div>
-                            <!-- Main Photo Card -->
-                            <div
-                                class="relative rounded-[2rem] overflow-hidden bg-surface-container-lowest p-3 shadow-[0_12px_36px_-6px_rgba(15,23,42,0.12)] border border-surface-container-high/60 group">
-                                <div
-                                    class="relative aspect-[4/4.6] rounded-[1.6rem] overflow-hidden bg-surface-container-low">
-                                    <img alt="Fikri Ahmad Ramdani - Full-Stack Software Engineer"
-                                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                                        src="img/Poto_Fikri.jpeg" />
 
-                                    class="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1
-                                    rounded-full border border-white/10 text-white text-[0.7rem] font-label-badge">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed animate-pulse"></span>
-                                    <span>Online</span>
+                    <!-- Right Portrait -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end scroll-reveal">
+                        <div class="relative">
+                            <!-- Glow ring -->
+                            <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-primary/20 via-violet/20 to-primary/10 blur-2xl opacity-60 animate-glow"></div>
+                            <!-- Photo Container -->
+                            <div class="relative gradient-border rounded-[2rem] p-1.5">
+                                <div class="rounded-[1.7rem] overflow-hidden bg-light-surface dark:bg-dark-card w-64 h-80 sm:w-72 sm:h-[22rem]">
+                                    <img alt="Fikri Ahmad Ramdani — Informatics Student"
+                                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
+                                        src="img/Poto_Fikri.jpeg" />
                                 </div>
                             </div>
+                            <!-- Floating Badge -->
+                            <div class="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 glass-card px-4 py-2 rounded-2xl shadow-lg flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-lg">code</span>
+                                <span class="font-mono text-xs font-bold text-light-text dark:text-dark-text">Software Engineer</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-        </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce opacity-50">
+                <span class="material-symbols-outlined text-2xl text-light-muted dark:text-dark-muted">expand_more</span>
+            </div>
         </section>
-        <!-- ==================== ABOUT ME SECTION (#about) ==================== -->
-        <section class="w-full py-space-16 bg-surface-container-low" id="about">
-            <div class="max-w-[72rem] mx-auto px-gutter-mobile lg:px-gutter-desktop">
+
+        <!-- ==================== ABOUT SECTION ==================== -->
+        <section id="about" class="relative w-full py-20 lg:py-28 section-glow">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div class="flex flex-col items-start gap-space-1 mb-space-8 scroll-reveal">
-                    <span
-                        class="font-label-badge text-label-badge uppercase tracking-wider text-secondary font-semibold">
-                        Background &amp; Philosophy
+                <div class="flex flex-col items-start gap-2 mb-14 scroll-reveal">
+                    <span class="font-mono text-xs font-bold tracking-widest uppercase text-primary">
+                        Background & Philosophy
                     </span>
-                    <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">
-                        About Me
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+                        About <span class="gradient-text">Me</span>
                     </h2>
-                    <p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
-                        A blend of academic rigour in computer science and practical product instincts.
+                    <p class="text-base text-light-muted dark:text-dark-muted max-w-xl">
+                        Perpaduan fondasi akademik Computer Science dengan passion membangun produk digital yang bermanfaat.
                     </p>
                 </div>
-                <!-- 3 Pillar Cards Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-6 mb-space-8">
+
+                <!-- 3 Pillar Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                     <!-- Card 1 -->
-                    <div
-                        class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow scroll-reveal">
-                        <div>
-                            <div
-                                class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary mb-4">
-                                <span class="material-symbols-outlined text-[1.5rem]">school</span>
-                            </div>
-                            <h3 class="font-headline-md text-headline-md text-on-surface font-semibold mb-2">
-                                Informatics &amp; Systems
-                            </h3>
-                            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-4">
-                                Formal education in human-computer interaction, database internals, and distributed
-                                systems. I believe software engineering isn't just about syntax—it is understanding
-                                data lifecycle and human ergonomics.
-                            </p>
+                    <div class="glass-card p-7 rounded-2xl flex flex-col gap-4 scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-violet/10 dark:from-primary/20 dark:to-violet/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-2xl text-primary">school</span>
                         </div>
-                        <div class="flex flex-wrap gap-1.5 pt-3">
-                            <span
-                                class="px-2 py-1 rounded bg-surface-container font-label-code text-label-code text-on-surface-variant">Distributed
-                                Systems</span>
-                            <span
-                                class="px-2 py-1 rounded bg-surface-container font-label-code text-label-code text-on-surface-variant">HCI</span>
-                            <span
-                                class="px-2 py-1 rounded bg-surface-container font-label-code text-label-code text-on-surface-variant">Data
-                                Models</span>
+                        <h3 class="text-xl font-bold">Academic Foundation</h3>
+                        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+                            Mempelajari fundamental Computer Science — algoritma, struktur data, basis data, dan jaringan komputer di program studi Informatika UIN SGD Bandung.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Algorithms</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Data Structures</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Databases</span>
                         </div>
                     </div>
+
                     <!-- Card 2 -->
-                    <div
-                        class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow scroll-reveal">
-                        <div>
-                            <div
-                                class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary mb-4">
-                                <span class="material-symbols-outlined text-[1.5rem]">architecture</span>
-                            </div>
-                            <h3 class="font-headline-md text-headline-md text-on-surface font-semibold mb-2">
-                                Pragmatic Engineering
-                            </h3>
-                            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-4">
-                                I avoid over-engineering and premature abstractions. My goal is simple: construct
-                                reliable, observable backends connected to accessible, lightning-fast interfaces
-                                that solve actual customer dilemmas.
-                            </p>
+                    <div class="glass-card p-7 rounded-2xl flex flex-col gap-4 scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-violet/10 dark:from-primary/20 dark:to-violet/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-2xl text-primary">code</span>
                         </div>
-                        <div class="flex flex-wrap gap-1.5 pt-3">
-                            <span
-                                class="px-2 py-1 rounded bg-surface-container font-label-code text-label-code text-on-surface-variant">Observability</span>
-                            <span
-                                class="px-2 py-1 rounded bg-surface-container font-label-code text-label-code text-on-surface-variant">Clean
-                                APIs</span>
-                            <span
-                                class="px-2 py-1 rounded bg-surface-container font-label-code text-label-code text-on-surface-variant">Reliability</span>
+                        <h3 class="text-xl font-bold">Full-Stack Explorer</h3>
+                        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+                            Dari frontend HTML/CSS/JavaScript hingga backend Laravel & database MySQL — saya enjoy mengeksplorasi seluruh stack untuk membangun aplikasi web yang lengkap.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Web Apps</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Clean Code</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">REST APIs</span>
                         </div>
                     </div>
+
                     <!-- Card 3 -->
-                    <div
-                        class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow scroll-reveal">
-                        <div>
-                            <div
-                                class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary mb-4">
-                                <span class="material-symbols-outlined text-[1.5rem]">auto_stories</span>
-                            </div>
-                            <h3 class="font-headline-md text-headline-md text-on-surface font-semibold mb-2">
-                                Continuous Growth
-                            </h3>
-                            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-4">
-                                My daily routine includes reading open-source Go &amp; Rust codebases, benchmarking
-                                browser layout engines, and writing public technical notes to clarify conceptual
-                                mental models.
-                            </p>
+                    <div class="glass-card p-7 rounded-2xl flex flex-col gap-4 scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-violet/10 dark:from-primary/20 dark:to-violet/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-2xl text-primary">phone_android</span>
                         </div>
-                        <div class="flex flex-wrap gap-1.5 pt-3">
-                            <span
-                                class="px-2 py-1 rounded bg-surface-container font-label-code text-label-code text-on-surface-variant">Open
-                                Source</span>
-                            <span
-                                class="px-2 py-1 rounded bg-surface-container font-label-code text-label-code text-on-surface-variant">Benchmarking</span>
-                            <span
-                                class="px-2 py-1 rounded bg-surface-container font-label-code text-label-code text-on-surface-variant">Tech
-                                Notes</span>
+                        <h3 class="text-xl font-bold">Mobile Development</h3>
+                        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+                            Membangun aplikasi mobile cross-platform dengan Flutter & Dart. Tertarik pada UI/UX yang intuitif dan pengalaman pengguna yang seamless di berbagai perangkat.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Flutter</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Cross-Platform</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">UI/UX</span>
                         </div>
                     </div>
                 </div>
-                <!-- Quick Facts Pill Bar -->
-                <div
-                    class="bg-surface-container p-4 rounded-xl flex flex-wrap items-center justify-between gap-3 scroll-reveal">
-                    <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[1.25rem] text-secondary">location_on</span>
-                        <span class="font-body-sm text-body-sm font-medium text-on-surface">Based in San Francisco
-                            Bay Area</span>
+
+                <!-- Quick Facts Bar -->
+                <div class="glass-card p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4 scroll-reveal">
+                    <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-xl text-primary">location_on</span>
+                        <span class="text-sm font-medium">Bandung, Jawa Barat</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[1.25rem] text-secondary">verified</span>
-                        <span class="font-body-sm text-body-sm font-medium text-on-surface">B.S. Informatics '24
-                            (Graduated with Honors)</span>
+                    <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-xl text-primary">verified</span>
+                        <span class="text-sm font-medium">Informatika — UIN SGD Bandung</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[1.25rem] text-secondary">psychology</span>
-                        <span class="font-body-sm text-body-sm font-medium text-on-surface">Curious by
-                            Default</span>
+                    <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-xl text-primary">psychology</span>
+                        <span class="text-sm font-medium">Selalu belajar hal baru</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[1.25rem] text-secondary">keyboard</span>
-                        <span class="font-body-sm text-body-sm font-medium text-on-surface">Neovim &amp; CLI
-                            Maximalist</span>
+                    <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-xl text-primary">coffee</span>
+                        <span class="text-sm font-medium">Coding & Kopi Enthusiast</span>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- ==================== SKILLS SECTION (#skills) ==================== -->
-        <section class="w-full py-space-16" id="skills">
-            <div class="max-w-[72rem] mx-auto px-gutter-mobile lg:px-gutter-desktop">
+
+        <!-- ==================== SKILLS SECTION ==================== -->
+        <section id="skills" class="relative w-full py-20 lg:py-28 bg-light-surface/50 dark:bg-dark-surface/50 section-glow">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div class="flex flex-col items-start gap-space-1 mb-space-8 scroll-reveal">
-                    <span
-                        class="font-label-badge text-label-badge uppercase tracking-wider text-secondary font-semibold">
-                        Domain Proficiency
+                <div class="flex flex-col items-start gap-2 mb-14 scroll-reveal">
+                    <span class="font-mono text-xs font-bold tracking-widest uppercase text-primary">
+                        Technical Proficiency
                     </span>
-                    <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">
-                        Technical Stack &amp; Tools
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+                        Skills & <span class="gradient-text">Tech Stack</span>
                     </h2>
-                    <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
-                        Organized by practical production context—no arbitrary percentage progress bars.
+                    <p class="text-base text-light-muted dark:text-dark-muted max-w-2xl">
+                        Teknologi dan tools yang saya pelajari dan gunakan dalam membangun project.
                     </p>
                 </div>
-                <!-- Skills Matrix 4-Column Layout -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-6">
-                    <!-- Domain 1: Frontend -->
-                    <div
-                        class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-4 scroll-reveal">
+
+                <!-- Skills Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Languages -->
+                    <div class="glass-card skill-glow p-6 rounded-2xl flex flex-col gap-4 scroll-reveal">
                         <div class="flex items-center gap-3">
-                            <span
-                                class="p-2 rounded-lg bg-surface-container text-secondary material-symbols-outlined text-[1.3rem]">devices</span>
-                            <h3 class="font-headline-md text-headline-md text-on-surface font-semibold text-[1.25rem]">
-                                Frontend</h3>
+                            <span class="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-violet/10 dark:from-primary/20 dark:to-violet/20 material-symbols-outlined text-xl text-primary">data_object</span>
+                            <h3 class="text-lg font-bold">Programming Languages</h3>
                         </div>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant">Modern, responsive, accessible
-                            interfaces with deterministic state.</p>
-                        <div class="flex flex-col gap-2 pt-2">
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">TypeScript</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Daily
-                                    Driver</span>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">C / C++</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">React / Next.js
-                                    14</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Daily
-                                    Driver</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">Python</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Tailwind
-                                    CSS</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Production</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">Java</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">TanStack
-                                    Query</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Production</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">PHP</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Web Vitals /
-                                    Perf</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Specialist</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">Dart</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-violet bg-violet/10 px-2.5 py-0.5 rounded-lg">Learning</span>
                             </div>
                         </div>
                     </div>
-                    <!-- Domain 2: Backend & Data -->
-                    <div
-                        class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-4 scroll-reveal">
+
+                    <!-- Frontend -->
+                    <div class="glass-card skill-glow p-6 rounded-2xl flex flex-col gap-4 scroll-reveal">
                         <div class="flex items-center gap-3">
-                            <span
-                                class="p-2 rounded-lg bg-surface-container text-secondary material-symbols-outlined text-[1.3rem]">dns</span>
-                            <h3 class="font-headline-md text-headline-md text-on-surface font-semibold text-[1.25rem]">
-                                Backend &amp; DBs</h3>
+                            <span class="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-violet/10 dark:from-primary/20 dark:to-violet/20 material-symbols-outlined text-xl text-primary">devices</span>
+                            <h3 class="text-lg font-bold">Frontend</h3>
                         </div>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant">Concurrent services, schema
-                            design, caching strategies.</p>
-                        <div class="flex flex-col gap-2 pt-2">
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Go
-                                    (Golang)</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Daily
-                                    Driver</span>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">HTML5</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Node.js /
-                                    Express</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Production</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">CSS3</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">PostgreSQL</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Daily
-                                    Driver</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">JavaScript</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Redis
-                                    Caching</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Production</span>
-                            </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Python
-                                    (FastAPI)</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Experienced</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">Tailwind CSS</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-violet bg-violet/10 px-2.5 py-0.5 rounded-lg">Familiar</span>
                             </div>
                         </div>
                     </div>
-                    <!-- Domain 3: Architecture & Infra -->
-                    <div
-                        class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-4 scroll-reveal">
+
+                    <!-- Backend & Framework -->
+                    <div class="glass-card skill-glow p-6 rounded-2xl flex flex-col gap-4 scroll-reveal">
                         <div class="flex items-center gap-3">
-                            <span
-                                class="p-2 rounded-lg bg-surface-container text-secondary material-symbols-outlined text-[1.3rem]">cloud_sync</span>
-                            <h3 class="font-headline-md text-headline-md text-on-surface font-semibold text-[1.25rem]">
-                                Cloud &amp; DevOps</h3>
+                            <span class="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-violet/10 dark:from-primary/20 dark:to-violet/20 material-symbols-outlined text-xl text-primary">dns</span>
+                            <h3 class="text-lg font-bold">Backend & Framework</h3>
                         </div>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant">Predictable deployment
-                            pipelines and containerised scale.</p>
-                        <div class="flex flex-col gap-2 pt-2">
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Docker &amp;
-                                    Compose</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Daily
-                                    Driver</span>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">Laravel</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">AWS (S3, ECS,
-                                    RDS)</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Production</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">PHP Native</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">GitHub Actions
-                                    CI</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Production</span>
-                            </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Cloudflare
-                                    Edge</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Exploring</span>
-                            </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Linux
-                                    SysAdmin</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Comfortable</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">REST API</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-violet bg-violet/10 px-2.5 py-0.5 rounded-lg">Familiar</span>
                             </div>
                         </div>
                     </div>
-                    <!-- Domain 4: Quality & Workflows -->
-                    <div
-                        class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-4 scroll-reveal">
+
+                    <!-- Mobile -->
+                    <div class="glass-card skill-glow p-6 rounded-2xl flex flex-col gap-4 scroll-reveal">
                         <div class="flex items-center gap-3">
-                            <span
-                                class="p-2 rounded-lg bg-surface-container text-secondary material-symbols-outlined text-[1.3rem]">bug_report</span>
-                            <h3 class="font-headline-md text-headline-md text-on-surface font-semibold text-[1.25rem]">
-                                Testing &amp; Craft</h3>
+                            <span class="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-violet/10 dark:from-primary/20 dark:to-violet/20 material-symbols-outlined text-xl text-primary">phone_android</span>
+                            <h3 class="text-lg font-bold">Mobile Development</h3>
                         </div>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant">Automated verification and
-                            precise developer experience.</p>
-                        <div class="flex flex-col gap-2 pt-2">
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Vitest &amp;
-                                    Jest</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Daily
-                                    Driver</span>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">Flutter</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-violet bg-violet/10 px-2.5 py-0.5 rounded-lg">Learning</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Playwright
-                                    E2E</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Production</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">Dart</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-violet bg-violet/10 px-2.5 py-0.5 rounded-lg">Learning</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Git &amp; Rebase
-                                    flow</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded">Expert</span>
+                        </div>
+                    </div>
+
+                    <!-- Database -->
+                    <div class="glass-card skill-glow p-6 rounded-2xl flex flex-col gap-4 scroll-reveal">
+                        <div class="flex items-center gap-3">
+                            <span class="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-violet/10 dark:from-primary/20 dark:to-violet/20 material-symbols-outlined text-xl text-primary">storage</span>
+                            <h3 class="text-lg font-bold">Database</h3>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">MySQL</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">OpenAPI /
-                                    Swagger</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Production</span>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">SQL Queries</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
                             </div>
-                            <div
-                                class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-                                <span class="font-body-sm text-body-sm font-medium text-on-surface">Figma
-                                    Hand-off</span>
-                                <span
-                                    class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded">Fluent</span>
+                        </div>
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="glass-card skill-glow p-6 rounded-2xl flex flex-col gap-4 scroll-reveal">
+                        <div class="flex items-center gap-3">
+                            <span class="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-violet/10 dark:from-primary/20 dark:to-violet/20 material-symbols-outlined text-xl text-primary">build</span>
+                            <h3 class="text-lg font-bold">Tools & Workflow</h3>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">Git & GitHub</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Comfortable</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">VS Code</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg">Daily Driver</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+                                <span class="text-sm font-medium">Figma</span>
+                                <span class="font-mono text-[0.65rem] font-semibold text-violet bg-violet/10 px-2.5 py-0.5 rounded-lg">Familiar</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- ==================== PROJECTS SECTION (#projects) ==================== -->
-        <section class="w-full py-space-16 bg-surface-container-low" id="projects">
-            <div class="max-w-[72rem] mx-auto px-gutter-mobile lg:px-gutter-desktop">
+
+        <!-- ==================== PROJECTS SECTION ==================== -->
+        <section id="projects" class="relative w-full py-20 lg:py-28 section-glow">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div
-                    class="flex flex-col md:flex-row md:items-end justify-between gap-space-4 mb-space-12 scroll-reveal">
-                    <div class="flex flex-col items-start gap-space-1">
-                        <span
-                            class="font-label-badge text-label-badge uppercase tracking-wider text-secondary font-semibold">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 scroll-reveal">
+                    <div class="flex flex-col items-start gap-2">
+                        <span class="font-mono text-xs font-bold tracking-widest uppercase text-primary">
                             Featured Portfolio
                         </span>
-                        <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">
-                            Engineered Systems &amp; Tools
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+                            My <span class="gradient-text">Projects</span>
                         </h2>
-                        <p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
-                            Selected projects demonstrating distributed pipelines, high throughput, and
-                            developer-centric UX.
+                        <p class="text-base text-light-muted dark:text-dark-muted max-w-xl">
+                            Koleksi project yang saya bangun selama perjalanan belajar. Section ini akan terus diperbarui.
                         </p>
                     </div>
-                    <a class="inline-flex items-center gap-2 font-label-code text-label-code text-secondary hover:text-on-surface transition-colors"
-                        href="https://github.com" rel="noopener noreferrer" target="_blank">
-                        <span>See all repositories on GitHub</span>
-                        <span class="material-symbols-outlined text-[1rem]">open_in_new</span>
+                    <a class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-primary hover:text-primary-dark transition-colors"
+                        href="https://github.com/FikriAhmd" rel="noopener noreferrer" target="_blank">
+                        <span>See all on GitHub</span>
+                        <span class="material-symbols-outlined text-sm">open_in_new</span>
                     </a>
                 </div>
-                <!-- Project Showcase Cards (Vertical Stack with bespoke previews) -->
-                <div class="flex flex-col gap-space-8">
-                    <!-- PROJECT 1: LogStream (Flagship / Heavy) -->
-                    <article
-                        class="p-6 lg:p-8 rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all scroll-reveal">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-6 items-center">
-                            <!-- Metadata & Narrative -->
-                            <div class="lg:col-span-6 flex flex-col gap-space-3">
-                                <div class="flex items-center gap-2">
-                                    <span
-                                        class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-badge text-label-badge uppercase font-semibold">
-                                        Distributed Telemetry
-                                    </span>
-                                    <span class="font-label-code text-label-code text-on-surface-variant">v1.4.0
-                                        Released</span>
-                                </div>
-                                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">
-                                    LogStream — Real-Time Telemetry &amp; Ingestion Engine
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                                    A distributed log aggregation daemon engineered in Go that ingests structured
-                                    logs via WebSockets and writes into a partitioned PostgreSQL cluster. Features
-                                    sub-millisecond query parsing and live filter pipelines.
-                                </p>
-                                <!-- Key Metric Pill Box -->
-                                <div class="grid grid-cols-3 gap-2 py-2">
-                                    <div class="p-3 rounded-xl bg-surface-container-low text-center">
-                                        <div class="font-headline-md text-headline-md font-bold text-secondary">10k+
-                                        </div>
-                                        <div
-                                            class="font-label-badge text-label-badge text-on-surface-variant uppercase">
-                                            Events / Sec</div>
-                                    </div>
-                                    <div class="p-3 rounded-xl bg-surface-container-low text-center">
-                                        <div class="font-headline-md text-headline-md font-bold text-secondary">&lt;
-                                            4ms</div>
-                                        <div
-                                            class="font-label-badge text-label-badge text-on-surface-variant uppercase">
-                                            Query Latency</div>
-                                    </div>
-                                    <div class="p-3 rounded-xl bg-surface-container-low text-center">
-                                        <div class="font-headline-md text-headline-md font-bold text-secondary">0
-                                        </div>
-                                        <div
-                                            class="font-label-badge text-label-badge text-on-surface-variant uppercase">
-                                            External Lock-in</div>
-                                    </div>
-                                </div>
-                                <!-- Tech Badges -->
-                                <div class="flex flex-wrap gap-1.5 pt-1">
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">Go
-                                        (Golang)</span>
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">PostgreSQL</span>
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">Redis
-                                        Streams</span>
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">React
-                                        Dashboard</span>
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">Docker</span>
-                                </div>
-                                <!-- Action Links -->
-                                <div class="flex items-center gap-3 pt-3">
-                                    <a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary-container transition-all"
-                                        href="#projects">
-                                        <span>Live Sandbox</span>
-                                        <span class="material-symbols-outlined text-[1rem]">arrow_outward</span>
-                                    </a>
-                                    <a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-dim transition-all"
-                                        href="https://github.com" rel="noopener noreferrer" target="_blank">
-                                        <span class="material-symbols-outlined text-[1.125rem]">code</span>
-                                        <span>GitHub Repository</span>
-                                    </a>
-                                </div>
+
+                <!-- Project Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Project Card Placeholder 1 -->
+                    <article class="glass-card rounded-2xl overflow-hidden flex flex-col scroll-reveal group">
+                        <!-- Preview Image Placeholder -->
+                        <div class="w-full h-48 bg-gradient-to-br from-primary/20 via-violet/10 to-primary/5 dark:from-primary/30 dark:via-violet/15 dark:to-primary/10 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 shimmer"></div>
+                            <span class="material-symbols-outlined text-5xl text-primary/30 dark:text-primary/40">folder_open</span>
+                        </div>
+                        <div class="p-6 flex flex-col gap-3 flex-1">
+                            <h3 class="text-lg font-bold group-hover:text-primary transition-colors">Project Title</h3>
+                            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed flex-1">
+                                Deskripsi singkat project akan ditambahkan di sini. Jelaskan apa yang project ini lakukan dan masalah apa yang dipecahkan.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Tech 1</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Tech 2</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Tech 3</span>
                             </div>
-                            <!-- UI Mock Visual (LogStream Dashboard Preview) -->
-                            <div class="lg:col-span-6 w-full">
-                                <div
-                                    class="rounded-2xl bg-primary-container text-surface-bright p-4 shadow-md font-label-code text-label-code flex flex-col gap-3">
-                                    <div
-                                        class="flex items-center justify-between pb-2 bg-surface-tint/10 -mx-4 -mt-4 px-4 pt-3">
-                                        <div class="flex items-center gap-2">
-                                            <span
-                                                class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
-                                            <span
-                                                class="font-body-sm text-body-sm font-bold text-surface-bright">Cluster:
-                                                us-west-prod-01</span>
-                                        </div>
-                                        <span class="text-surface-dim">Ingest rate: 10,482 evt/s</span>
-                                    </div>
-                                    <!-- SVG Sparkline Bar Chart -->
-                                    <div class="bg-primary/50 p-3 rounded-xl flex flex-col gap-2">
-                                        <div
-                                            class="flex justify-between items-center text-[0.7rem] text-surface-dim uppercase tracking-wider">
-                                            <span>Cluster Throughput (last 60s)</span>
-                                            <span class="text-on-tertiary-container font-semibold">Healthy
-                                                (99.98%)</span>
-                                        </div>
-                                        <svg class="w-full h-12 text-secondary-fixed-dim" fill="none"
-                                            preserveaspectratio="none" viewbox="0 0 300 40">
-                                            <path
-                                                d="M0 35 L 20 28 L 40 32 L 60 20 L 80 24 L 100 15 L 120 18 L 140 10 L 160 22 L 180 14 L 200 12 L 220 8 L 240 16 L 260 11 L 280 14 L 300 8"
-                                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                                stroke-width="2.5"></path>
-                                            <path
-                                                d="M0 35 L 20 28 L 40 32 L 60 20 L 80 24 L 100 15 L 120 18 L 140 10 L 160 22 L 180 14 L 200 12 L 220 8 L 240 16 L 260 11 L 280 14 L 300 8 L 300 40 L 0 40 Z"
-                                                fill="currentColor" fill-opacity="0.15"></path>
-                                        </svg>
-                                    </div>
-                                    <!-- Live Stream Feed Table -->
-                                    <div class="flex flex-col gap-1.5 text-[0.75rem]">
-                                        <div class="flex items-center gap-2 p-1.5 rounded bg-surface-container-high/10">
-                                            <span class="text-on-tertiary-container font-bold">[INFO]</span>
-                                            <span class="text-surface-dim">14:02:18</span>
-                                            <span class="text-surface-container-high truncate">HTTP 200 POST
-                                                /api/v2/telemetry 3.2ms</span>
-                                        </div>
-                                        <div class="flex items-center gap-2 p-1.5 rounded bg-surface-container-high/10">
-                                            <span class="text-on-tertiary-container font-bold">[INFO]</span>
-                                            <span class="text-surface-dim">14:02:19</span>
-                                            <span class="text-surface-container-high truncate">Buffer flushed to
-                                                worker #4 (128 records)</span>
-                                        </div>
-                                        <div class="flex items-center gap-2 p-1.5 rounded bg-secondary-fixed/20">
-                                            <span class="text-secondary-fixed font-bold">[WARN]</span>
-                                            <span class="text-surface-dim">14:02:21</span>
-                                            <span class="text-surface-bright truncate">Slow query warning: duration
-                                                41ms &gt; threshold</span>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="flex items-center gap-3 pt-3 mt-auto border-t border-light-border dark:border-dark-border">
+                                <a class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark transition-colors" href="#">
+                                    <span class="material-symbols-outlined text-base">arrow_outward</span>
+                                    <span>Live Demo</span>
+                                </a>
+                                <a class="inline-flex items-center gap-1.5 text-sm font-medium text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text transition-colors" href="#">
+                                    <span class="material-symbols-outlined text-base">code</span>
+                                    <span>Source Code</span>
+                                </a>
                             </div>
                         </div>
                     </article>
-                    <!-- PROJECT 2: DevDraft -->
-                    <article
-                        class="p-6 lg:p-8 rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all scroll-reveal">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-6 items-center">
-                            <div class="lg:col-span-6 flex flex-col gap-space-3">
-                                <div class="flex items-center gap-2">
-                                    <span
-                                        class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-badge text-label-badge uppercase font-semibold">
-                                        Developer Workspace
-                                    </span>
-                                    <span class="font-label-code text-label-code text-on-surface-variant">Real-time
-                                        CRDTs</span>
-                                </div>
-                                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">
-                                    DevDraft — Collaborative Technical Docs &amp; API Workspace
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                                    An offline-first markdown and API notebook for engineering teams. Synchronizes
-                                    state seamlessly using Conflict-Free Replicated Data Types (CRDTs), with direct
-                                    export to OpenAPI 3.1 and Postman specs.
-                                </p>
-                                <div class="flex flex-wrap gap-1.5 pt-1">
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">Next.js
-                                        14</span>
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">TypeScript</span>
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">Yjs
-                                        / CRDT</span>
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">Supabase</span>
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-surface-container font-label-code text-label-code text-on-surface">Tailwind
-                                        CSS</span>
-                                </div>
-                                <div class="flex items-center gap-3 pt-3">
-                                    <a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary-container transition-all"
-                                        href="#projects">
-                                        <span>Interactive Demo</span>
-                                        <span class="material-symbols-outlined text-[1rem]">arrow_outward</span>
-                                    </a>
-                                    <a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-dim transition-all"
-                                        href="https://github.com" rel="noopener noreferrer" target="_blank">
-                                        <span class="material-symbols-outlined text-[1.125rem]">code</span>
-                                        <span>GitHub</span>
-                                    </a>
-                                </div>
+
+                    <!-- Project Card Placeholder 2 -->
+                    <article class="glass-card rounded-2xl overflow-hidden flex flex-col scroll-reveal group">
+                        <div class="w-full h-48 bg-gradient-to-br from-violet/20 via-primary/10 to-violet/5 dark:from-violet/30 dark:via-primary/15 dark:to-violet/10 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 shimmer"></div>
+                            <span class="material-symbols-outlined text-5xl text-violet/30 dark:text-violet/40">folder_open</span>
+                        </div>
+                        <div class="p-6 flex flex-col gap-3 flex-1">
+                            <h3 class="text-lg font-bold group-hover:text-primary transition-colors">Project Title</h3>
+                            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed flex-1">
+                                Deskripsi singkat project akan ditambahkan di sini. Jelaskan apa yang project ini lakukan dan masalah apa yang dipecahkan.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Tech 1</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Tech 2</span>
                             </div>
-                            <!-- Workspace Preview Mock -->
-                            <div class="lg:col-span-6 w-full">
-                                <div class="rounded-2xl bg-surface p-4 shadow-sm flex flex-col gap-3">
-                                    <div
-                                        class="flex items-center justify-between pb-2 bg-surface-container -mx-4 -mt-4 px-4 pt-3 rounded-t-2xl">
-                                        <div class="flex items-center gap-2">
-                                            <span
-                                                class="material-symbols-outlined text-secondary text-[1.2rem]">article</span>
-                                            <span
-                                                class="font-body-sm text-body-sm font-semibold text-on-surface">architecture-v2.md</span>
-                                        </div>
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
-                                            <span class="font-label-badge text-label-badge text-on-surface-variant">3
-                                                peers editing</span>
-                                        </div>
-                                    </div>
-                                    <div class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
-                                        <p class="font-bold text-on-surface"># Distributed Event Router RFC</p>
-                                        <p>All microservices broadcast heartbeat signals over internal mesh network.
-                                        </p>
-                                        <div
-                                            class="p-3 rounded-lg bg-surface-container-lowest font-label-code text-label-code text-on-surface">
-                                            <span class="text-secondary font-semibold">GET</span> /v1/healthcheck →
-                                            <span class="text-on-tertiary-container font-semibold">200 OK</span> {
-                                            status: "nominal" }
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="flex items-center gap-3 pt-3 mt-auto border-t border-light-border dark:border-dark-border">
+                                <a class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark transition-colors" href="#">
+                                    <span class="material-symbols-outlined text-base">arrow_outward</span>
+                                    <span>Live Demo</span>
+                                </a>
+                                <a class="inline-flex items-center gap-1.5 text-sm font-medium text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text transition-colors" href="#">
+                                    <span class="material-symbols-outlined text-base">code</span>
+                                    <span>Source Code</span>
+                                </a>
                             </div>
                         </div>
                     </article>
-                    <!-- Multi-grid for Projects 3 and 4 -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-space-8">
-                        <!-- PROJECT 3: KubePulse -->
-                        <article
-                            class="p-6 rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col justify-between scroll-reveal">
-                            <div class="flex flex-col gap-space-3">
-                                <div class="flex items-center justify-between">
-                                    <span
-                                        class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-badge text-label-badge uppercase font-semibold">
-                                        Infrastructure
-                                    </span>
-                                    <span
-                                        class="font-label-code text-label-code text-on-tertiary-container font-semibold">Active
-                                        Homelab Agent</span>
-                                </div>
-                                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">
-                                    KubePulse — Homelab K8s Health Monitor
-                                </h3>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                                    A lightweight daemon &amp; alerting engine built with Python and FastAPI.
-                                    Automatically detects node memory drift, zombie processes, and dispatches
-                                    actionable Slack &amp; Discord notifications.
-                                </p>
-                                <div class="flex flex-wrap gap-1.5 pt-1">
-                                    <span
-                                        class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">Python</span>
-                                    <span
-                                        class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">FastAPI</span>
-                                    <span
-                                        class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">Prometheus</span>
-                                    <span
-                                        class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">Webhooks</span>
-                                </div>
+
+                    <!-- Project Card Placeholder 3 -->
+                    <article class="glass-card rounded-2xl overflow-hidden flex flex-col scroll-reveal group">
+                        <div class="w-full h-48 bg-gradient-to-br from-primary/15 via-violet/15 to-primary/10 dark:from-primary/25 dark:via-violet/20 dark:to-primary/15 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 shimmer"></div>
+                            <span class="material-symbols-outlined text-5xl text-primary/30 dark:text-primary/40">folder_open</span>
+                        </div>
+                        <div class="p-6 flex flex-col gap-3 flex-1">
+                            <h3 class="text-lg font-bold group-hover:text-primary transition-colors">Project Title</h3>
+                            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed flex-1">
+                                Deskripsi singkat project akan ditambahkan di sini. Jelaskan apa yang project ini lakukan dan masalah apa yang dipecahkan.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Tech 1</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Tech 2</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-light-surface dark:bg-dark-elevated font-mono text-[0.65rem] font-medium text-light-muted dark:text-dark-muted">Tech 3</span>
                             </div>
-                            <div class="flex items-center gap-3 pt-6">
-                                <a class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary-container transition-all"
-                                    href="#projects">
-                                    <span>View Specs</span>
-                                    <span class="material-symbols-outlined text-[1rem]">arrow_outward</span>
+                            <div class="flex items-center gap-3 pt-3 mt-auto border-t border-light-border dark:border-dark-border">
+                                <a class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark transition-colors" href="#">
+                                    <span class="material-symbols-outlined text-base">arrow_outward</span>
+                                    <span>Live Demo</span>
                                 </a>
-                                <a class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-dim transition-all"
-                                    href="https://github.com" rel="noopener noreferrer" target="_blank">
-                                    <span class="material-symbols-outlined text-[1rem]">code</span>
-                                    <span>GitHub</span>
+                                <a class="inline-flex items-center gap-1.5 text-sm font-medium text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text transition-colors" href="#">
+                                    <span class="material-symbols-outlined text-base">code</span>
+                                    <span>Source Code</span>
                                 </a>
                             </div>
-                        </article>
-                        <!-- PROJECT 4: TypeForge -->
-                        <article
-                            class="p-6 rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col justify-between scroll-reveal">
-                            <div class="flex flex-col gap-space-3">
-                                <div class="flex items-center justify-between">
-                                    <span
-                                        class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-badge text-label-badge uppercase font-semibold">
-                                        CLI &amp; Compilers
-                                    </span>
-                                    <span class="font-label-code text-label-code text-secondary font-semibold">14,000+
-                                        npm downloads</span>
-                                </div>
-                                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">
-                                    TypeForge — AST Schema-to-TypeScript Generator
-                                </h3>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                                    A CLI developer tool leveraging Babel AST transforms to generate 100% strict
-                                    TypeScript types and validation guards from raw SQL schemas and JSON samples.
-                                </p>
-                                <div class="flex flex-wrap gap-1.5 pt-1">
-                                    <span
-                                        class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">TypeScript</span>
-                                    <span
-                                        class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">Node.js</span>
-                                    <span
-                                        class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">Babel
-                                        AST</span>
-                                    <span
-                                        class="px-2 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">CLI</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 pt-6">
-                                <a class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary-container transition-all"
-                                    href="https://npmjs.com" rel="noopener noreferrer" target="_blank">
-                                    <span>npm package</span>
-                                    <span class="material-symbols-outlined text-[1rem]">arrow_outward</span>
-                                </a>
-                                <a class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-dim transition-all"
-                                    href="https://github.com" rel="noopener noreferrer" target="_blank">
-                                    <span class="material-symbols-outlined text-[1rem]">code</span>
-                                    <span>GitHub</span>
-                                </a>
-                            </div>
-                        </article>
-                    </div>
+                        </div>
+                    </article>
                 </div>
-            </div>
-        </section>
-        <!-- ==================== EXPERIENCE SECTION (#experience) ==================== -->
-        <section class="w-full py-space-16" id="experience">
-            <div class="max-w-[72rem] mx-auto px-gutter-mobile lg:px-gutter-desktop">
-                <!-- Section Header -->
-                <div class="flex flex-col items-start gap-space-1 mb-space-12 scroll-reveal">
-                    <span
-                        class="font-label-badge text-label-badge uppercase tracking-wider text-secondary font-semibold">
-                        Career Journey &amp; Milestones
-                    </span>
-                    <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">
-                        Experience &amp; Leadership
-                    </h2>
-                    <p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
-                        Track record of shipping production code, optimizing performance, and mentoring engineers.
+
+                <!-- Coming Soon Note -->
+                <div class="mt-10 text-center scroll-reveal">
+                    <p class="inline-flex items-center gap-2 font-mono text-sm text-light-muted dark:text-dark-muted">
+                        <span class="material-symbols-outlined text-base text-primary">rocket_launch</span>
+                        More projects coming soon — stay tuned!
                     </p>
                 </div>
-                <!-- Vertical Timeline Component -->
-                <div
-                    class="relative pl-6 sm:pl-8 space-y-12 before:absolute before:left-2 sm:before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container-high">
-                    <!-- Milestone 1 -->
-                    <div class="relative group scroll-reveal">
-                        <div
-                            class="absolute -left-6 sm:-left-8 top-1.5 w-4 h-4 rounded-full bg-secondary ring-4 ring-background">
+            </div>
+        </section>
+
+        <!-- ==================== EXPERIENCE & EDUCATION SECTION ==================== -->
+        <section id="experience" class="relative w-full py-20 lg:py-28 bg-light-surface/50 dark:bg-dark-surface/50 section-glow">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="flex flex-col items-start gap-2 mb-14 scroll-reveal">
+                    <span class="font-mono text-xs font-bold tracking-widest uppercase text-primary">
+                        Journey & Milestones
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+                        Experience & <span class="gradient-text">Education</span>
+                    </h2>
+                    <p class="text-base text-light-muted dark:text-dark-muted max-w-xl">
+                        Perjalanan akademik dan pengalaman yang membentuk saya sebagai developer.
+                    </p>
+                </div>
+
+                <!-- Timeline -->
+                <div class="relative space-y-10 pl-8 sm:pl-10">
+                    <!-- Timeline Line -->
+                    <div class="timeline-line"></div>
+
+                    <!-- Education Entry -->
+                    <div class="relative scroll-reveal">
+                        <!-- Dot -->
+                        <div class="absolute -left-8 sm:-left-10 top-1.5 w-6 h-6 rounded-full bg-gradient-to-br from-primary to-violet flex items-center justify-center ring-4 ring-light dark:ring-dark shadow-lg shadow-primary/20">
+                            <span class="w-2 h-2 rounded-full bg-white"></span>
                         </div>
-                        <div
-                            class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                                <div class="flex items-center gap-2">
-                                    <h3
-                                        class="font-headline-md text-headline-md text-on-surface font-bold text-[1.25rem]">
-                                        Full-Stack Engineering Fellow &amp; Independent Contributor
-                                    </h3>
-                                </div>
-                                <span
-                                    class="font-label-code text-label-code text-secondary font-semibold bg-secondary-fixed/50 px-2.5 py-1 rounded-md self-start sm:self-auto">
-                                    2024 — Present
+                        <!-- Card -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <h3 class="text-lg font-bold">S1 Informatika — UIN Sunan Gunung Djati Bandung</h3>
+                                <span class="font-mono text-xs font-semibold text-primary bg-primary/10 px-3 py-1.5 rounded-lg self-start sm:self-auto whitespace-nowrap">
+                                    2022 — Sekarang
                                 </span>
                             </div>
-                            <p class="font-body-sm text-body-sm font-semibold text-on-surface-variant mb-3">
-                                Independent / Open Source • San Francisco, CA
+                            <p class="text-sm font-semibold text-light-muted dark:text-dark-muted mb-3">
+                                Fakultas Sains dan Teknologi • Semester 5-6
                             </p>
-                            <ul
-                                class="font-body-md text-body-md text-on-surface-variant space-y-2 list-disc list-inside">
-                                <li>Architecting modular open-source telemetry tools (LogStream) and CLI
-                                    productivity extensions.</li>
-                                <li>Collaborating with early-stage YC founders on high-performance web frontends in
-                                    Next.js 14 and Tailwind CSS.</li>
-                                <li>Authored technical write-ups covering zero-copy serialization in Go and browser
-                                    memory leak profiles.</li>
+                            <ul class="text-sm text-light-muted dark:text-dark-muted space-y-2 list-disc list-inside leading-relaxed">
+                                <li>Mempelajari fundamental CS: Algoritma & Struktur Data, Pemrograman Web, Mobile Development, Basis Data, Jaringan Komputer</li>
+                                <li>Aktif mengerjakan project-project mata kuliah dan personal project untuk mengasah skill programming</li>
+                                <li>Mengeksplorasi berbagai teknologi dari C/C++, Java, Python, hingga Laravel dan Flutter</li>
                             </ul>
                         </div>
                     </div>
-                    <!-- Milestone 2 -->
-                    <div class="relative group scroll-reveal">
-                        <div
-                            class="absolute -left-6 sm:-left-8 top-1.5 w-4 h-4 rounded-full bg-on-surface-variant ring-4 ring-background">
+
+                    <!-- Placeholder Entry for Future Experience -->
+                    <div class="relative scroll-reveal">
+                        <div class="absolute -left-8 sm:-left-10 top-1.5 w-6 h-6 rounded-full bg-light-border dark:bg-dark-border flex items-center justify-center ring-4 ring-light dark:ring-dark">
+                            <span class="w-2 h-2 rounded-full bg-light-muted dark:bg-dark-muted"></span>
                         </div>
-                        <div
-                            class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                                <h3 class="font-headline-md text-headline-md text-on-surface font-bold text-[1.25rem]">
-                                    Software Engineering Intern
-                                </h3>
-                                <span
-                                    class="font-label-code text-label-code text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-md self-start sm:self-auto">
-                                    2023 — 2024
+                        <div class="glass-card p-6 rounded-2xl border-dashed">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <h3 class="text-lg font-bold text-light-muted dark:text-dark-muted">Pengalaman Organisasi / Magang</h3>
+                                <span class="font-mono text-xs font-semibold text-light-muted dark:text-dark-muted bg-light-surface dark:bg-dark-elevated px-3 py-1.5 rounded-lg self-start sm:self-auto whitespace-nowrap">
+                                    Coming Soon
                                 </span>
                             </div>
-                            <p class="font-body-sm text-body-sm font-semibold text-on-surface-variant mb-3">
-                                CloudPulse Technologies • San Jose, CA
-                            </p>
-                            <ul
-                                class="font-body-md text-body-md text-on-surface-variant space-y-2 list-disc list-inside">
-                                <li>Scaled backend telemetry microservices in Go, reducing P99 query latency from
-                                    140ms to 24ms.</li>
-                                <li>Engineered interactive audit log table components in React and TypeScript with
-                                    virtualized scrolling.</li>
-                                <li>Implemented automated integration test suites with Vitest and Playwright,
-                                    raising coverage from 64% to 89%.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- Milestone 3 -->
-                    <div class="relative group scroll-reveal">
-                        <div
-                            class="absolute -left-6 sm:-left-8 top-1.5 w-4 h-4 rounded-full bg-on-surface-variant ring-4 ring-background">
-                        </div>
-                        <div
-                            class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                                <h3 class="font-headline-md text-headline-md text-on-surface font-bold text-[1.25rem]">
-                                    Informatics Student Tech Lead &amp; Teaching Assistant
-                                </h3>
-                                <span
-                                    class="font-label-code text-label-code text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-md self-start sm:self-auto">
-                                    2022 — 2023
-                                </span>
-                            </div>
-                            <p class="font-body-sm text-body-sm font-semibold text-on-surface-variant mb-3">
-                                School of Information • University Academic Lab
-                            </p>
-                            <ul
-                                class="font-body-md text-body-md text-on-surface-variant space-y-2 list-disc list-inside">
-                                <li>Mentored 80+ undergraduate engineers across Web Systems Architecture and Data
-                                    Structures laboratory sessions.</li>
-                                <li>Coordinated technical infrastructure for the annual 400-person campus hackathon,
-                                    ensuring 100% uptime for judging dashboards.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- Milestone 4: Education -->
-                    <div class="relative group scroll-reveal">
-                        <div
-                            class="absolute -left-6 sm:-left-8 top-1.5 w-4 h-4 rounded-full bg-secondary-fixed ring-4 ring-background">
-                        </div>
-                        <div
-                            class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                                <h3 class="font-headline-md text-headline-md text-on-surface font-bold text-[1.25rem]">
-                                    B.S. in Informatics / Computer Science
-                                </h3>
-                                <span
-                                    class="font-label-code text-label-code text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-md self-start sm:self-auto">
-                                    Graduated 2024
-                                </span>
-                            </div>
-                            <p class="font-body-sm text-body-sm font-semibold text-on-surface-variant mb-3">
-                                Dean's Honor List • Magna Cum Laude
-                            </p>
-                            <p class="font-body-md text-body-md text-on-surface-variant">
-                                Capstone: Resilient Cache Invalidation Strategies in Distributed Microservice
-                                Topologies. Coursework: Operating Systems, Computer Networks, Database Architecture,
-                                HCI, Advanced Algorithms.
+                            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+                                Pengalaman organisasi, magang, atau kontribusi lainnya akan ditambahkan di sini seiring perjalanan karir saya berkembang.
                             </p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- ==================== CONTACT SECTION (#contact) ==================== -->
-        <section class="w-full py-space-16 bg-surface-container-low" id="contact">
-            <div class="max-w-[72rem] mx-auto px-gutter-mobile lg:px-gutter-desktop">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-8 lg:gap-space-12">
-                    <!-- Left Contact Context -->
-                    <div class="lg:col-span-5 flex flex-col gap-space-4 scroll-reveal">
-                        <div class="space-y-space-1">
-                            <span
-                                class="font-label-badge text-label-badge uppercase tracking-wider text-secondary font-semibold">
+
+        <!-- ==================== CONTACT SECTION ==================== -->
+        <section id="contact" class="relative w-full py-20 lg:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+                    <!-- Left Contact Info -->
+                    <div class="lg:col-span-5 flex flex-col gap-6 scroll-reveal">
+                        <div class="space-y-2">
+                            <span class="font-mono text-xs font-bold tracking-widest uppercase text-primary">
                                 Get in Touch
                             </span>
-                            <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">
-                                Let's Build Something Useful.
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+                                Let's <span class="gradient-text">Connect</span>
                             </h2>
                         </div>
-                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                            Whether you have an open engineering role, an interesting collaboration, or just want to
-                            discuss distributed systems and modern frontend craft — my inbox is always open.
+                        <p class="text-base text-light-muted dark:text-dark-muted leading-relaxed">
+                            Tertarik untuk berkolaborasi, punya pertanyaan, atau sekadar ingin ngobrol tentang teknologi? Jangan ragu untuk menghubungi saya.
                         </p>
-                        <!-- Copyable Email Card -->
-                        <div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
-                            <span
-                                class="font-label-badge text-label-badge text-on-surface-variant uppercase font-semibold">Direct
-                                Email</span>
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="font-label-code text-label-code font-bold text-on-surface select-all"
-                                    id="email-address-text">
+
+                        <!-- Email Card -->
+                        <div class="glass-card p-5 rounded-2xl flex flex-col gap-3">
+                            <span class="font-mono text-[0.65rem] font-bold tracking-widest uppercase text-light-muted dark:text-dark-muted">
+                                Direct Email
+                            </span>
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="font-mono text-sm font-bold text-light-text dark:text-dark-text select-all" id="email-text">
                                     fikri.ahmad.dev@gmail.com
                                 </span>
-                                <button
-                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim text-on-surface font-body-sm text-body-sm font-medium transition-all"
-                                    id="copy-email-btn" type="button">
-                                    <span class="material-symbols-outlined text-[1.1rem]">content_copy</span>
-                                    <span id="copy-btn-label">Copy</span>
+                                <button id="copy-email-btn" type="button"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-light-surface dark:bg-dark-elevated hover:bg-primary/10 dark:hover:bg-primary/15 text-light-text dark:text-dark-text font-mono text-xs font-medium transition-all duration-200">
+                                    <span class="material-symbols-outlined text-base" id="copy-icon">content_copy</span>
+                                    <span id="copy-label">Copy</span>
                                 </button>
                             </div>
                         </div>
-                        <!-- Social Links Matrix -->
-                        <div class="grid grid-cols-2 gap-3 pt-2">
-                            <a class="p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container shadow-sm flex items-center gap-3 transition-colors"
-                                href="https://github.com" rel="noopener noreferrer" target="_blank">
-                                <span class="material-symbols-outlined text-secondary text-[1.25rem]">code</span>
+
+                        <!-- Social Links -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <a class="glass-card p-4 rounded-2xl flex items-center gap-3 hover:border-primary/30 transition-all"
+                                href="https://github.com/FikriAhmd" rel="noopener noreferrer" target="_blank">
+                                <span class="material-symbols-outlined text-xl text-primary">code</span>
                                 <div>
-                                    <div class="font-body-sm text-body-sm font-bold text-on-surface">GitHub</div>
-                                    <div class="font-label-badge text-label-badge text-on-surface-variant">
-                                        @fikriahmad-dev</div>
+                                    <div class="text-sm font-bold">GitHub</div>
+                                    <div class="font-mono text-[0.65rem] text-light-muted dark:text-dark-muted">@FikriAhmd</div>
                                 </div>
                             </a>
-                            <a class="p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container shadow-sm flex items-center gap-3 transition-colors"
-                                href="https://www.linkedin.com/in/fikri-ahmad-ramdani-6a5791421/"
-                                rel="noopener noreferrer" target="_blank">
-                                <span class="material-symbols-outlined text-secondary text-[1.25rem]">work</span>
+                            <a class="glass-card p-4 rounded-2xl flex items-center gap-3 hover:border-primary/30 transition-all"
+                                href="https://www.linkedin.com/in/fikri-ahmad-ramdani-6a5791421/" rel="noopener noreferrer" target="_blank">
+                                <span class="material-symbols-outlined text-xl text-primary">work</span>
                                 <div>
-                                    <div class="font-body-sm text-body-sm font-bold text-on-surface">LinkedIn</div>
-                                    <div class="font-label-badge text-label-badge text-on-surface-variant">
-                                        /in/fikri-ahmad-ramdani</div>
+                                    <div class="text-sm font-bold">LinkedIn</div>
+                                    <div class="font-mono text-[0.65rem] text-light-muted dark:text-dark-muted">/in/fikri-ahmad</div>
                                 </div>
                             </a>
                         </div>
                     </div>
-                    <!-- Right Quick Message Form -->
+
+                    <!-- Right Contact Form -->
                     <div class="lg:col-span-7 scroll-reveal">
-                        <div class="p-6 sm:p-8 rounded-3xl bg-surface-container-lowest shadow-sm">
-                            <h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-6">
-                                Send a Message
-                            </h3>
-                            <form class="space-y-4" id="portfolio-contact-form"
-                                onsubmit="event.preventDefault(); handleFormSubmit();">
+                        <div class="glass-card p-6 sm:p-8 rounded-2xl">
+                            <h3 class="text-xl font-bold mb-6">Send a Message</h3>
+                            <form id="contact-form" class="space-y-5" onsubmit="event.preventDefault(); handleFormSubmit();">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div class="space-y-1">
-                                        <label class="font-body-sm text-body-sm font-semibold text-on-surface"
-                                            for="form-name">Your Name</label>
-                                        <input
-                                            class="w-full px-4 py-2.5 rounded-xl bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all"
-                                            id="form-name" placeholder="Jane Doe" required="" type="text" />
+                                    <div class="space-y-1.5">
+                                        <label class="text-sm font-semibold" for="form-name">Your Name</label>
+                                        <input id="form-name" type="text" required placeholder="Nama lengkap"
+                                            class="w-full px-4 py-3 rounded-xl bg-light-surface dark:bg-dark-elevated text-sm placeholder:text-light-muted/50 dark:placeholder:text-dark-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/30 border border-light-border dark:border-dark-border transition-all" />
                                     </div>
-                                    <div class="space-y-1">
-                                        <label class="font-body-sm text-body-sm font-semibold text-on-surface"
-                                            for="form-email">Your Email</label>
-                                        <input
-                                            class="w-full px-4 py-2.5 rounded-xl bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all"
-                                            id="form-email" placeholder="jane@example.com" required="" type="email" />
+                                    <div class="space-y-1.5">
+                                        <label class="text-sm font-semibold" for="form-email">Your Email</label>
+                                        <input id="form-email" type="email" required placeholder="email@example.com"
+                                            class="w-full px-4 py-3 rounded-xl bg-light-surface dark:bg-dark-elevated text-sm placeholder:text-light-muted/50 dark:placeholder:text-dark-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/30 border border-light-border dark:border-dark-border transition-all" />
                                     </div>
                                 </div>
-                                <div class="space-y-1">
-                                    <label class="font-body-sm text-body-sm font-semibold text-on-surface"
-                                        for="form-subject">Subject</label>
-                                    <input
-                                        class="w-full px-4 py-2.5 rounded-xl bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all"
-                                        id="form-subject" placeholder="Full-Stack Engineer Role / Project Inquiry"
-                                        required="" type="text" />
+                                <div class="space-y-1.5">
+                                    <label class="text-sm font-semibold" for="form-subject">Subject</label>
+                                    <input id="form-subject" type="text" required placeholder="Tentang apa?"
+                                        class="w-full px-4 py-3 rounded-xl bg-light-surface dark:bg-dark-elevated text-sm placeholder:text-light-muted/50 dark:placeholder:text-dark-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/30 border border-light-border dark:border-dark-border transition-all" />
                                 </div>
-                                <div class="space-y-1">
-                                    <label class="font-body-sm text-body-sm font-semibold text-on-surface"
-                                        for="form-message">Message</label>
-                                    <textarea
-                                        class="w-full px-4 py-2.5 rounded-xl bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all"
-                                        id="form-message" placeholder="Tell me a bit about your team or project..."
-                                        required="" rows="4"></textarea>
+                                <div class="space-y-1.5">
+                                    <label class="text-sm font-semibold" for="form-message">Message</label>
+                                    <textarea id="form-message" rows="4" required placeholder="Tulis pesan Anda..."
+                                        class="w-full px-4 py-3 rounded-xl bg-light-surface dark:bg-dark-elevated text-sm placeholder:text-light-muted/50 dark:placeholder:text-dark-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/30 border border-light-border dark:border-dark-border transition-all resize-none"></textarea>
                                 </div>
-                                <div class="pt-2 flex items-center justify-between">
-                                    <p class="font-label-code text-label-code text-on-surface-variant">Response
-                                        time: &lt; 24 hours</p>
-                                    <button
-                                        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary font-body-md text-body-md font-semibold hover:bg-primary-container transition-all"
-                                        id="form-submit-btn" type="submit">
-                                        <span class="material-symbols-outlined text-[1.125rem]">send</span>
+                                <div class="flex items-center justify-between pt-1">
+                                    <p class="font-mono text-xs text-light-muted dark:text-dark-muted">
+                                        Response time: &lt; 24 hours
+                                    </p>
+                                    <button type="submit" id="form-submit-btn"
+                                        class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-violet text-white font-semibold text-sm shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-300">
+                                        <span class="material-symbols-outlined text-lg">send</span>
                                         <span id="form-btn-text">Send Message</span>
                                     </button>
                                 </div>
                             </form>
-                            <div class="hidden mt-4 p-4 rounded-xl bg-surface-container-low text-on-tertiary-container font-body-sm text-body-sm flex items-center gap-2"
-                                id="form-success-banner">
-                                <span class="material-symbols-outlined text-on-tertiary-container">check_circle</span>
-                                <span>Thank you! Your message has been prepared. I will respond to your email
-                                    promptly.</span>
+                            <!-- Success Banner -->
+                            <div id="form-success-banner" class="hidden mt-5 p-4 rounded-xl bg-success/10 border border-success/20 text-success text-sm font-medium flex items-center gap-2">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                <span>Terima kasih! Pesan Anda telah terkirim. Saya akan segera merespons.</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        </div>
-        <script>
-            // One-click copy email micro-interaction
-            const copyBtn = document.getElementById('copy-email-btn');
-            const copyLabel = document.getElementById('copy-btn-label');
-            const emailText = document.getElementById('email-address-text');
 
-            if (copyBtn && emailText) {
-                copyBtn.addEventListener('click', async () => {
-                    try {
-                        await navigator.clipboard.writeText(emailText.innerText.trim());
-                        copyLabel.textContent = 'Copied!';
-                        copyBtn.classList.add('bg-secondary-fixed');
-                        setTimeout(() => {
-                            copyLabel.textContent = 'Copy';
-                            copyBtn.classList.remove('bg-secondary-fixed');
-                        }, 2000);
-                    } catch (err) {
-                        window.location.href = 'mailto:' + emailText.innerText.trim();
-                    }
-                });
-            }
-
-            // Quick message submission handler
-            function handleFormSubmit() {
-                const btn = document.getElementById('form-submit-btn');
-                const btnText = document.getElementById('form-btn-text');
-                const banner = document.getElementById('form-success-banner');
-
-                if (btn && btnText) {
-                    btn.disabled = true;
-                    btnText.textContent = 'Sending...';
-
-                    setTimeout(() => {
-                        btnText.textContent = 'Sent!';
-                        if (banner) banner.classList.remove('hidden');
-                        document.getElementById('portfolio-contact-form').reset();
-                        setTimeout(() => {
-                            btn.disabled = false;
-                            btnText.textContent = 'Send Message';
-                        }, 3000);
-                    }, 600);
-                }
-            }
-
-            // Smooth scroll sync for navigation items
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId && targetId !== '#') {
-                        const targetEl = document.querySelector(targetId);
-                        if (targetEl) {
-                            e.preventDefault();
-                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }
-                    }
-                });
-            });
-
-            // IntersectionObserver for fluid, dynamic scroll-reveals
-            document.addEventListener('DOMContentLoaded', () => {
-                const revealElements = document.querySelectorAll('.scroll-reveal');
-
-                if ('IntersectionObserver' in window) {
-                    const revealObserver = new IntersectionObserver((entries, observer) => {
-                        entries.forEach((entry, index) => {
-                            if (entry.isIntersecting) {
-                                // Apply slight stagger if multiple items enter together
-                                setTimeout(() => {
-                                    entry.target.classList.add('revealed');
-                                }, (index % 4) * 75);
-                                observer.unobserve(entry.target);
-                            }
-                        });
-                    }, {
-                        root: null,
-                        rootMargin: '0px 0px -50px 0px',
-                        threshold: 0.12
-                    });
-
-                    revealElements.forEach(el => revealObserver.observe(el));
-                } else {
-                    // Fallback for older browsers
-                    revealElements.forEach(el => el.classList.add('revealed'));
-                }
-            });
-        </script>
     </main>
-    <footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)] mt-space-16">
-        <div class="max-w-[72rem] mx-auto px-gutter-mobile lg:px-gutter-desktop py-space-12">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-6 pb-space-8">
-                <div class="space-y-space-1">
-                    <div class="flex items-center gap-space-2"><span
-                            class="font-headline-md text-headline-md font-bold text-on-surface">Fikri Ahmad
-                            Ramdani</span><span class="font-label-code text-label-code text-on-surface-variant">—
-                            Full-Stack Engineer</span></div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">Architecting resilient web
-                        applications, interactive software systems, and modern digital experiences.</p>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="w-full bg-light-card dark:bg-dark-card border-t border-light-border dark:border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Top Row -->
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-violet flex items-center justify-center text-white font-mono text-xs font-bold">
+                            &lt;/&gt;
+                        </div>
+                        <span class="text-lg font-bold">Fikri Ahmad Ramdani</span>
+                    </div>
+                    <p class="text-sm text-light-muted dark:text-dark-muted max-w-md">
+                        Mahasiswa Informatika UIN SGD Bandung — membangun solusi digital melalui code yang clean dan scalable.
+                    </p>
                 </div>
-                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-4"><a
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary-container hover:text-on-primary hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]"
-                        data-path="contact" href="#contact"><span
-                            class="material-symbols-outlined text-[1.125rem]">mail</span>Get in touch</a>
-                    <div class="flex items-center gap-space-2"><a aria-label="GitHub Profile"
-                            class="p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
-                            href="https://github.com" rel="noopener noreferrer" target="_blank"><span
-                                class="material-symbols-outlined text-[1.25rem]">code</span></a><a
-                            aria-label="LinkedIn Profile"
-                            class="p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
-                            href="https://www.linkedin.com/in/fikri-ahmad-ramdani-6a5791421/" rel="noopener noreferrer"
-                            target="_blank"><span class="material-symbols-outlined text-[1.25rem]">work</span></a></div>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <a href="#contact"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-violet text-white text-sm font-medium hover:-translate-y-0.5 transition-all shadow-lg shadow-primary/20">
+                        <span class="material-symbols-outlined text-lg">mail</span>
+                        Get in Touch
+                    </a>
+                    <div class="flex items-center gap-2">
+                        <a aria-label="GitHub" href="https://github.com/FikriAhmd" rel="noopener noreferrer" target="_blank"
+                            class="p-2.5 rounded-xl text-light-muted dark:text-dark-muted hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-all">
+                            <span class="material-symbols-outlined text-xl">code</span>
+                        </a>
+                        <a aria-label="LinkedIn" href="https://www.linkedin.com/in/fikri-ahmad-ramdani-6a5791421/" rel="noopener noreferrer" target="_blank"
+                            class="p-2.5 rounded-xl text-light-muted dark:text-dark-muted hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-all">
+                            <span class="material-symbols-outlined text-xl">work</span>
+                        </a>
+                    </div>
                 </div>
             </div>
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-space-4 pt-space-6">
-                <p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Fikri Ahmad Ramdani. Built with
-                    precision and clean architecture.</p>
-                <nav class="flex flex-wrap items-center gap-space-4 font-body-sm text-body-sm text-on-surface-variant"
-                    data-active-classes="text-primary font-semibold"><a aria-current="page"
-                        class="transition-colors text-primary font-semibold" data-path="home" href="#">Home</a><a
-                        class="hover:text-on-surface transition-colors" data-path="about" href="#about">About</a><a
-                        class="hover:text-on-surface transition-colors" data-path="skills" href="#skills">Skills</a><a
-                        class="hover:text-on-surface transition-colors" data-path="projects"
-                        href="#projects">Projects</a><a class="hover:text-on-surface transition-colors"
-                        data-path="experience" href="#experience">Experience</a><a
-                        class="hover:text-on-surface transition-colors" data-path="contact" href="#contact">Contact</a>
+
+            <!-- Bottom Row -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-light-border dark:border-dark-border">
+                <p class="text-sm text-light-muted dark:text-dark-muted">
+                    &copy; 2025 Fikri Ahmad Ramdani. Built with 💜 & clean code.
+                </p>
+                <nav class="flex flex-wrap items-center gap-4 text-sm text-light-muted dark:text-dark-muted">
+                    <a href="#" class="hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="hover:text-primary transition-colors">About</a>
+                    <a href="#skills" class="hover:text-primary transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-primary transition-colors">Projects</a>
+                    <a href="#experience" class="hover:text-primary transition-colors">Experience</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
                 </nav>
             </div>
         </div>
     </footer>
-    <script>const menuBtn = document.getElementById('mobile-menu-toggle'); const drawer = document.getElementById('mobile-drawer'); if (menuBtn && drawer) { menuBtn.addEventListener('click', () => { drawer.classList.toggle('hidden'); }); }</script>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ===== Dark Mode Toggle =====
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        // Check saved preference or system preference
+        function getThemePreference() {
+            const saved = localStorage.getItem('theme');
+            if (saved) return saved;
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+            localStorage.setItem('theme', theme);
+        }
+
+        // Apply on load
+        applyTheme(getThemePreference());
+
+        themeToggle.addEventListener('click', () => {
+            const current = html.classList.contains('dark') ? 'dark' : 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        // ===== Mobile Menu Toggle =====
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = !mobileDrawer.classList.contains('hidden');
+            mobileDrawer.classList.toggle('hidden');
+            menuIcon.textContent = isOpen ? 'menu' : 'close';
+        });
+
+        // Close drawer on link click
+        mobileDrawer.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.classList.add('hidden');
+                menuIcon.textContent = 'menu';
+            });
+        });
+
+        // ===== Smooth Scroll =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                } else if (targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== Active Nav Sync on Scroll =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function updateActiveNav() {
+            const scrollPos = window.scrollY + 100;
+
+            let currentSection = 'home';
+            sections.forEach(section => {
+                if (section.offsetTop <= scrollPos) {
+                    currentSection = section.id;
+                }
+            });
+
+            const updateLinks = (links) => {
+                links.forEach(link => {
+                    const section = link.getAttribute('data-section');
+                    if (section === currentSection) {
+                        link.classList.add('text-primary', 'dark:text-primary-light', 'bg-primary/5', 'dark:bg-primary/10');
+                        link.classList.remove('text-light-muted', 'dark:text-dark-muted');
+                    } else {
+                        link.classList.remove('text-primary', 'dark:text-primary-light', 'bg-primary/5', 'dark:bg-primary/10');
+                        link.classList.add('text-light-muted', 'dark:text-dark-muted');
+                    }
+                });
+            };
+
+            updateActiveNav.lastSection = currentSection;
+            updateLinks(navLinks);
+            updateLinks(mobileNavLinks);
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+        // ===== Copy Email =====
+        const copyBtn = document.getElementById('copy-email-btn');
+        const copyLabel = document.getElementById('copy-label');
+        const copyIcon = document.getElementById('copy-icon');
+        const emailText = document.getElementById('email-text');
+
+        if (copyBtn && emailText) {
+            copyBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(emailText.innerText.trim());
+                    copyLabel.textContent = 'Copied!';
+                    copyIcon.textContent = 'check';
+                    copyBtn.classList.add('bg-success/10', 'text-success');
+                    setTimeout(() => {
+                        copyLabel.textContent = 'Copy';
+                        copyIcon.textContent = 'content_copy';
+                        copyBtn.classList.remove('bg-success/10', 'text-success');
+                    }, 2000);
+                } catch {
+                    window.location.href = 'mailto:' + emailText.innerText.trim();
+                }
+            });
+        }
+
+        // ===== Form Submit Handler =====
+        function handleFormSubmit() {
+            const btn = document.getElementById('form-submit-btn');
+            const btnText = document.getElementById('form-btn-text');
+            const banner = document.getElementById('form-success-banner');
+
+            if (btn && btnText) {
+                btn.disabled = true;
+                btn.classList.add('opacity-70');
+                btnText.textContent = 'Sending...';
+
+                setTimeout(() => {
+                    btnText.textContent = 'Sent!';
+                    if (banner) {
+                        banner.classList.remove('hidden');
+                        banner.classList.add('flex');
+                    }
+                    document.getElementById('contact-form').reset();
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-70');
+                        btnText.textContent = 'Send Message';
+                    }, 3000);
+                }, 800);
+            }
+        }
+
+        // ===== Scroll Reveal (IntersectionObserver) =====
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.scroll-reveal');
+
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach((entry, index) => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                entry.target.classList.add('revealed');
+                            }, (index % 5) * 100);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    root: null,
+                    rootMargin: '0px 0px -60px 0px',
+                    threshold: 0.1
+                });
+
+                revealElements.forEach(el => revealObserver.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('revealed'));
+            }
+
+            // Initial nav state
+            updateActiveNav();
+        });
+
+        // ===== Navbar Shadow on Scroll =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-lg', 'shadow-black/5', 'dark:shadow-black/20');
+            } else {
+                navbar.classList.remove('shadow-lg', 'shadow-black/5', 'dark:shadow-black/20');
+            }
+        }, { passive: true });
+    </script>
 </body>
 
 </html>
-=======
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fikri | Portfolio</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f5f5f5;
-            color: #222;
-        }
-
-        header {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 80px 20px;
-        }
-
-        header h1 {
-            font-size: 48px;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 20px;
-        }
-
-        section {
-            max-width: 800px;
-            margin: auto;
-            padding: 60px 20px;
-        }
-
-        h2 {
-            margin-bottom: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-top: 20px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            background: #222;
-            color: white;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h1>Hi, I'm Fikri 👋</h1>
-        <p>Informatics Student</p>
-    </header>
-
-    <section>
-        <h2>About Me</h2>
-
-        <div class="card">
-            <p>
-                Hello! My name is Fikri.
-                I am an Informatics student who is interested
-                in technology and software development.
-            </p>
-        </div>
-    </section>
-
-    <section>
-        <h2>Skills</h2>
-
-        <div class="card">
-            <p>HTML • CSS • JavaScript • Git • GitHub</p>
-        </div>
-    </section>
-
-    <section>
-        <h2>Contact</h2>
-
-        <div class="card">
-            <p>Email: fikri@example.com</p>
-        </div>
-    </section>
-
-    <footer>
-        <p>© 2026 Fikri</p>
-    </footer>
-
-</body>
-</html>
->>>>>>> 4efa46f4bad5211dfa289b81491c59699d2f266e
