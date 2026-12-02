@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tugas Pertemuan 6 - Manajer Tugas Kuliah | Fikri.dev</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #0a0a0f;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #13131f;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar a {
+            color: #a855f7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .app-frame {
+            width: 100%;
+            height: 850px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            background: #ffffff;
+            margin: 1.5rem 0 2.5rem;
+        }
+
+        .grid-doc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: #16162a;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .card h3 {
+            color: #34d399;
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html">&larr; Kembali ke Portofolio Fikri.dev</a>
+        <span>Tugas Pertemuan 6 &bull; PAW</span>
+    </nav>
+
+    <main class="container">
+        <h1>Manajer Tugas Kuliah (TypeScript &amp; Vite)</h1>
+        <p style="color: #94a3b8;">
+            Aplikasi manajemen daftar tugas kuliah berbasis TypeScript, Vite, Git, dan Environment Variables.
+            <a href="https://tugas-6-paw-todo.vercel.app" target="_blank" rel="noopener"
+                style="color: #34d399; margin-left: 8px;">Buka Layar Penuh &rarr;</a>
+        </p>
+
+        <!-- Aplikasi Utama Ditampilkan di Website Pribadi -->
+        <iframe class="app-frame" src="https://tugas-6-paw-todo.vercel.app" title="Manajer Tugas Kuliah"></iframe>
+
+        <!-- Penjelasan Singkat sesuai Ketentuan Tugas -->
+        <h2>Dokumentasi Teknis Pengembangan</h2>
+        <div class="grid-doc">
+            <div class="card">
+                <h3>Git &amp; GitHub</h3>
+                <p>Digunakan untuk version control mulai dari inisialisasi repository, pembuatan branch fitur, simulasi
+                    serta penyelesaian merge conflict, hingga Pull Request sebelum kode di-deploy.</p>
+            </div>
+            <div class="card">
+                <h3>npm &amp; Vite (Bundler)</h3>
+                <p>npm mengelola paket dan skrip build melalui <code>package.json</code>. Vite berperan sebagai dev
+                    server cepat sekaligus <strong>bundler</strong> yang menggabungkan dan mengoptimalkan aset ke folder
+                    <code>dist/</code>.</p>
+            </div>
+            <div class="card">
+                <h3>TypeScript (Compiler / Transpiler)</h3>
+                <p>Menerapkan primitive types, array, interface, union type, dan generics untuk keamanan tipe statis.
+                    Compiler <code>tsc</code> berfungsi sebagai <strong>transpiler</strong> yang memeriksa error tipe
+                    lalu mengubah kode TS menjadi JavaScript standar browser.</p>
+            </div>
+            <div class="card">
+                <h3>Environment Variables</h3>
+                <p>Menggunakan file <code>.env</code> (diabaikan oleh <code>.gitignore</code>) dan
+                    <code>.env.example</code> untuk memisahkan konfigurasi aplikasi seperti nama dan versi aplikasi
+                    tanpa mengekspos kunci rahasia ke publik.</p>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
